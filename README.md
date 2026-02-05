@@ -352,3 +352,4 @@ krav vil:
 - blive betragtet som scope-ændringer
 - kræve opdateret vurdering og estimat
 
+**Author:** Muhammad Bangash
