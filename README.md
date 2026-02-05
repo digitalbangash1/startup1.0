@@ -322,21 +322,36 @@ men teknisk understøttelse er indregnet.
 
 ---
 
-### Arkitekturprincipper
-Følgende arkitektoniske principper ligger til grund for v1:
+### Arkitekturprincipper (software og cloud)
 
-- **Code-first tilgang**
-  - Al funktionalitet, infrastruktur og konfiguration beskrives som kode
-  - Ingen afhængighed af manuelle opsætninger (“click-ops”)
+Følgende arkitektoniske principper ligger til grund for v1 og gælder både
+applikationsarkitektur og cloud-platform:
 
-- **Modulær arkitektur**
-  - Klar adskillelse mellem domæner (kunde, samtykke, booking, rapporter)
-  - Mulighed for senere skalering og udvidelse
+#### Code-first tilgang
+- Al funktionalitet, forretningslogik, infrastruktur og konfiguration
+  beskrives som kode
+- Infrastruktur, applikation og deployment versioneres samlet
+- Ingen afhængighed af manuelle opsætninger (“click-ops”)
 
-- **Cloud-native fundament**
-  - Miljøopdeling (dev/test/prod)
-  - Automatiseret deployment (CI/CD)
-  - Observability (logging, monitoring, alerts)
+#### Modulær softwarearkitektur
+- Klar adskillelse mellem domæner:
+  - Kunde
+  - Samtykke
+  - Booking
+  - Rapporter
+  - Roller og audit
+- Hvert domæne kan videreudvikles og udvides uafhængigt
+- Understøtter fremtidig skalering og nye funktioner uden større refaktorering
+
+#### Cloud-native applikationsfundament
+- Applikationen designes til at køre cloud-native
+- Miljøopdeling (dev / test / prod)
+- Automatiseret build og deployment (CI/CD)
+- Observability:
+  - Applikationslogs
+  - Monitoring
+  - Alerts
+- Drift og stabilitet betragtes som en del af applikationen – ikke et tillæg
 
 - **Skalerbarhed**
   - Arkitekturen er designet til at kunne udvides med yderligere funktionalitet
